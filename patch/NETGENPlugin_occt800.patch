@@ -1,0 +1,131 @@
+diff --git a/src/NETGENPlugin/src/NETGEN/netgen53ForSalome.patch b/src/NETGENPlugin/src/NETGEN/netgen53ForSalome.patch
+--- a/src/NETGENPlugin/src/NETGEN/netgen53ForSalome.patch
++++ b/src/NETGENPlugin/src/NETGEN/netgen53ForSalome.patch
+@@ -320,9 +320,9 @@
+ @@ -47,9 +47,7 @@
+  #include <TopOpeBRep_EdgesIntersector.hxx>
+  #include <TopOpeBRep_Point2d.hxx>
+- #include <TopTools_ListIteratorOfListOfShape.hxx>
++ #include <TopTools_ListOfShape.hxx>
+ -#include <TopTools_ListOfShape.hxx>
+- #include <TopTools_MapIteratorOfMapOfShape.hxx>
++ #include <TopTools_MapOfShape.hxx>
+ -#include <TopTools_MapOfShape.hxx>
+  #include <TopoDS.hxx>
+  #include <TopoDS_Edge.hxx>
+@@ -362,8 +362,8 @@
+ +++ netgen-5.3.1_SRC_modif/libsrc/occ/Partition_Inter3d.cxx	2017-09-11 18:08:21.229312406 +0300
+ @@ -48,7 +48,6 @@
+  #include <TopOpeBRepTool_BoxSort.hxx>
+- #include <TopTools_DataMapIteratorOfDataMapOfShapeListOfShape.hxx>
+- #include <TopTools_ListIteratorOfListOfShape.hxx>
++ #include <TopTools_DataMapOfShapeListOfShape.hxx>
++ #include <TopTools_ListOfShape.hxx>
+ -#include <TopTools_ListOfShape.hxx>
+  #include <TopoDS.hxx>
+  #include <TopoDS_Compound.hxx>
+@@ -514,9 +514,9 @@
+ @@ -48,7 +48,6 @@
+  #include <TopTools_IndexedDataMapOfShapeListOfShape.hxx>
+  #include <TopTools_IndexedMapOfShape.hxx>
+- #include <TopTools_ListIteratorOfListOfShape.hxx>
++ #include <TopTools_ListOfShape.hxx>
+ -#include <TopTools_ListOfShape.hxx>
+- #include <TopTools_MapIteratorOfMapOfShape.hxx>
++ #include <TopTools_MapOfShape.hxx>
+  #include <TopTools_SequenceOfShape.hxx>
+  
+ diff -Naur netgen-5.3.1_SRC_orig/libsrc/occ/Partition_Spliter.hxx netgen-5.3.1_SRC_modif/libsrc/occ/Partition_Spliter.hxx
+diff -urN src/SMESH/src/NETGENPlugin/src/NETGENPlugin/NETGENPlugin_Mesher.cxx src_with_fixes/SMESH/src/NETGENPlugin/src/NETGENPlugin/NETGENPlugin_Mesher.cxx
+diff --git a/src/NETGENPlugin/src/NETGENPlugin/NETGENPlugin_Mesher.cxx b/src/NETGENPlugin/src/NETGENPlugin/NETGENPlugin_Mesher.cxx
+--- a/src/NETGENPlugin/src/NETGENPlugin/NETGENPlugin_Mesher.cxx
++++ b/src/NETGENPlugin/src/NETGENPlugin/NETGENPlugin_Mesher.cxx
+@@ -59,7 +59,7 @@
+ #include <BRepMesh_IncrementalMesh.hxx>
+ #include <BRep_Builder.hxx>
+ #include <BRep_Tool.hxx>
+-#include <Bnd_B3d.hxx>
++#include <Bnd_B3.hxx>
+ #include <GeomLib_IsPlanarSurface.hxx>
+ #include <NCollection_Map.hxx>
+ #include <Poly_Triangulation.hxx>
+@@ -69,10 +69,10 @@
+ #include <TopExp.hxx>
+ #include <TopExp_Explorer.hxx>
+ #include <TopLoc_Location.hxx>
+-#include <TopTools_DataMapIteratorOfDataMapOfShapeInteger.hxx>
+-#include <TopTools_DataMapIteratorOfDataMapOfShapeShape.hxx>
+ #include <TopTools_DataMapOfShapeInteger.hxx>
+ #include <TopTools_DataMapOfShapeShape.hxx>
++#include <TopTools_DataMapOfShapeInteger.hxx>
++#include <TopTools_DataMapOfShapeShape.hxx>
+ #include <TopTools_MapOfShape.hxx>
+ #include <TopoDS.hxx>
+ #include <TopoDS_Compound.hxx>
+@@ -2803,7 +2803,7 @@
+   {
+     SMESH_Comment str("Exception in netgen::OCCGenerateMesh()");
+     str << " at " << netgen::multithread.task
+-        << ": " << ex.DynamicType()->Name();
++        << ": " << ex.ExceptionType();
+     if ( ex.GetMessageString() && strlen( ex.GetMessageString() ))
+       str << ": " << ex.GetMessageString();
+     return str;
+diff -urN src/SMESH/src/NETGENPlugin/src/NETGENPlugin/NETGENPlugin_NETGEN_2D_ONLY.cxx src_with_fixes/SMESH/src/NETGENPlugin/src/NETGENPlugin/NETGENPlugin_NETGEN_2D_ONLY.cxx
+diff --git a/src/NETGENPlugin/src/NETGENPlugin/NETGENPlugin_NETGEN_2D_ONLY.cxx b/src/NETGENPlugin/src/NETGENPlugin/NETGENPlugin_NETGEN_2D_ONLY.cxx
+--- a/src/NETGENPlugin/src/NETGENPlugin/NETGENPlugin_NETGEN_2D_ONLY.cxx
++++ b/src/NETGENPlugin/src/NETGENPlugin/NETGENPlugin_NETGEN_2D_ONLY.cxx
+@@ -22,6 +22,7 @@
+ // Project   : SALOME
+ //
+ #include "NETGENPlugin_NETGEN_2D_ONLY.hxx"
++#include <TopTools_MapOfShape.hxx>
+ 
+ #include "NETGENPlugin_Mesher.hxx"
+ #include "NETGENPlugin_Hypothesis_2D.hxx"
+@@ -504,7 +505,7 @@
+         err = 1;
+         str << "Exception in  netgen::OCCGenerateMesh()"
+             << " at " << netgen::multithread.task
+-            << ": " << ex.DynamicType()->Name();
++            << ": " << ex.ExceptionType();
+         if ( ex.GetMessageString() && strlen( ex.GetMessageString() ))
+           str << ": " << ex.GetMessageString();
+       }
+diff -urN src/SMESH/src/NETGENPlugin/src/NETGENPlugin/NETGENPlugin_NETGEN_3D.cxx src_with_fixes/SMESH/src/NETGENPlugin/src/NETGENPlugin/NETGENPlugin_NETGEN_3D.cxx
+diff --git a/src/NETGENPlugin/src/NETGENPlugin/NETGENPlugin_NETGEN_3D.cxx b/src/NETGENPlugin/src/NETGENPlugin/NETGENPlugin_NETGEN_3D.cxx
+--- a/src/NETGENPlugin/src/NETGENPlugin/NETGENPlugin_NETGEN_3D.cxx
++++ b/src/NETGENPlugin/src/NETGENPlugin/NETGENPlugin_NETGEN_3D.cxx
+@@ -51,7 +51,8 @@
+ #include <GProp_GProps.hxx>
+ #include <TopExp.hxx>
+ #include <TopExp_Explorer.hxx>
+-#include <TopTools_ListIteratorOfListOfShape.hxx>
++#include <TopTools_ListOfShape.hxx>
++#include <TopTools_MapOfShape.hxx>
+ #include <TopoDS.hxx>
+ 
+ #include <Standard_Failure.hxx>
+@@ -510,7 +511,7 @@
+   {
+     SMESH_Comment str("Exception in  netgen::OCCGenerateMesh()");
+     str << " at " << netgen::multithread.task
+-        << ": " << ex.DynamicType()->Name();
++        << ": " << ex.ExceptionType();
+     if ( ex.GetMessageString() && strlen( ex.GetMessageString() ))
+       str << ": " << ex.GetMessageString();
+     error(str);
+diff -urN src/SMESH/src/NETGENPlugin/src/NETGENPlugin/NETGENPlugin_Remesher_2D.cxx src_with_fixes/SMESH/src/NETGENPlugin/src/NETGENPlugin/NETGENPlugin_Remesher_2D.cxx
+diff --git a/src/NETGENPlugin/src/NETGENPlugin/NETGENPlugin_Remesher_2D.cxx b/src/NETGENPlugin/src/NETGENPlugin/NETGENPlugin_Remesher_2D.cxx
+--- a/src/NETGENPlugin/src/NETGENPlugin/NETGENPlugin_Remesher_2D.cxx
++++ b/src/NETGENPlugin/src/NETGENPlugin/NETGENPlugin_Remesher_2D.cxx
+@@ -40,7 +40,7 @@
+ #include <SMESH_MeshEditor.hxx>
+ #include <SMESH_subMesh.hxx>
+ 
+-#include <Bnd_B3d.hxx>
++#include <Bnd_B3.hxx>
+ #include <Precision.hxx>
+ 
+ #include <occgeom.hpp>
+diff -urN src/SMESH/src/SMESH/SMESH_Algo.cxx src_with_fixes/SMESH/src/SMESH/SMESH_Algo.cxx

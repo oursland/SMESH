@@ -58,6 +58,12 @@ def prepare_netgen():
     if not success:
         raise RuntimeError('Failed to apply occt7.8.1 patch for Netgen.')
 
+    # Patch for OCCT 8.0.0
+    pset = patch.fromfile('patch/Netgen_occt800.patch')
+    success = pset.apply(strip=0, root='src/Netgen')
+    if not success:
+        raise RuntimeError('Failed to apply occt8.0.0 patch for Netgen.')
+
 def prepare_kernel():
     """
     Prepare sources for Kernel.
@@ -127,6 +133,11 @@ def prepare_geom():
     success = pset.apply(strip=0, root='src/Geom')
     if not success:
         raise RuntimeError('Failed to apply GEOMUtils patch.')
+
+    pset = patch.fromfile('patch/Geom_occt800.patch')
+    success = pset.apply(strip=0, root='src/Geom')
+    if not success:
+        raise RuntimeError('Failed to apply occt8.0.0 patch for Geom.')
 
 
 def prepare_smesh():
@@ -246,6 +257,11 @@ def prepare_smesh():
     if not success:
         raise RuntimeError('Failed to apply MSVC near macro fix for StdMeshers_Quadrangle_2D.')
 
+    pset = patch.fromfile('patch/SMESH_occt800.patch')
+    success = pset.apply(strip=0, root='src/SMESH')
+    if not success:
+        raise RuntimeError('Failed to apply occt8.0.0 patch for SMESH.')
+
 
 def prepare_netgen_plugin():
     """
@@ -270,6 +286,11 @@ def prepare_netgen_plugin():
     success = pset.apply(strip=0, root='src/SMESH')
     if not success:
         raise RuntimeError('Failed to apply occt7.8.1 patch for SMESH.')
+
+    pset = patch.fromfile('patch/NETGENPlugin_occt800.patch')
+    success = pset.apply(strip=0, root='src/SMESH')
+    if not success:
+        raise RuntimeError('Failed to apply occt8.0.0 patch for NETGENPlugin.')
 
 
 if __name__ == '__main__':

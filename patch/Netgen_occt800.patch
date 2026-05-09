@@ -1,0 +1,325 @@
+diff --git a/libsrc/occ/Partition_Inter2d.cxx b/libsrc/occ/Partition_Inter2d.cxx
+--- a/libsrc/occ/Partition_Inter2d.cxx
++++ b/libsrc/occ/Partition_Inter2d.cxx
+@@ -46,10 +46,9 @@
+ #include <TopOpeBRepDS_Transition.hxx>
+ #include <TopOpeBRep_EdgesIntersector.hxx>
+ #include <TopOpeBRep_Point2d.hxx>
+-#include <TopTools_ListIteratorOfListOfShape.hxx>
+ #include <TopTools_ListOfShape.hxx>
+-#include <TopTools_MapIteratorOfMapOfShape.hxx>
+ #include <TopTools_MapOfShape.hxx>
++#include <TopTools_IndexedMapOfShape.hxx>
+ #include <TopoDS.hxx>
+ #include <TopoDS_Edge.hxx>
+ #include <TopoDS_Vertex.hxx>
+diff -urN src/Netgen/libsrc/occ/Partition_Inter2d.hxx src_with_fixes/Netgen/libsrc/occ/Partition_Inter2d.hxx
+diff --git a/libsrc/occ/Partition_Inter2d.hxx b/libsrc/occ/Partition_Inter2d.hxx
+--- a/libsrc/occ/Partition_Inter2d.hxx
++++ b/libsrc/occ/Partition_Inter2d.hxx
+@@ -38,6 +38,7 @@
+ #else
+    #include <BRepAlgo_AsDes.hxx>
+    #include <TopTools_MapOfShape.hxx>
++   #include <TopTools_ListOfShape.hxx>
+ #endif
+ 
+ #ifndef _Standard_Real_HeaderFile
+diff -urN src/Netgen/libsrc/occ/Partition_Inter3d.cxx src_with_fixes/Netgen/libsrc/occ/Partition_Inter3d.cxx
+diff --git a/libsrc/occ/Partition_Inter3d.cxx b/libsrc/occ/Partition_Inter3d.cxx
+--- a/libsrc/occ/Partition_Inter3d.cxx
++++ b/libsrc/occ/Partition_Inter3d.cxx
+@@ -46,9 +46,10 @@
+ #include <TopExp_Explorer.hxx>
+ 
+ #include <TopOpeBRepTool_BoxSort.hxx>
+-#include <TopTools_DataMapIteratorOfDataMapOfShapeListOfShape.hxx>
+-#include <TopTools_ListIteratorOfListOfShape.hxx>
++#include <TopTools_DataMapOfShapeListOfShape.hxx>
+ #include <TopTools_ListOfShape.hxx>
++#include <TopTools_IndexedMapOfShape.hxx>
++#include <TColStd_ListOfInteger.hxx>
+ #include <TopoDS.hxx>
+ #include <TopoDS_Compound.hxx>
+ #include <TopoDS_Edge.hxx>
+@@ -85,7 +86,7 @@
+ #include <TopOpeBRepTool_GeomTool.hxx>
+ #include <TopOpeBRepTool_OutCurveType.hxx>
+ #include <TopOpeBRep_DSFiller.hxx>
+-#include <TopTools_DataMapIteratorOfDataMapOfShapeShape.hxx>
++#include <TopTools_DataMapOfShapeShape.hxx>
+ #include <stdio.h>
+ 
+ //=======================================================================
+diff -urN src/Netgen/libsrc/occ/Partition_Loop.cxx src_with_fixes/Netgen/libsrc/occ/Partition_Loop.cxx
+diff --git a/libsrc/occ/Partition_Loop.cxx b/libsrc/occ/Partition_Loop.cxx
+--- a/libsrc/occ/Partition_Loop.cxx
++++ b/libsrc/occ/Partition_Loop.cxx
+@@ -44,12 +44,12 @@
+ #include <Geom_Surface.hxx>
+ 
+ #include <TopTools_SequenceOfShape.hxx>
+-#include <TopTools_ListIteratorOfListOfShape.hxx>
++#include <TopTools_ListOfShape.hxx>
+ #include <TopTools_MapOfShape.hxx>
+-#include <TopTools_MapIteratorOfMapOfShape.hxx>
++#include <TopTools_MapOfShape.hxx>
+ #include <TopTools_MapOfOrientedShape.hxx>
+ #include <TopTools_DataMapOfShapeShape.hxx>
+-#include <TopTools_DataMapIteratorOfDataMapOfShapeListOfShape.hxx>
++#include <TopTools_DataMapOfShapeListOfShape.hxx>
+ 
+ #include <gp_Pnt.hxx>
+ #include <gp_Pnt2d.hxx>
+diff -urN src/Netgen/libsrc/occ/Partition_Loop2d.cxx src_with_fixes/Netgen/libsrc/occ/Partition_Loop2d.cxx
+diff --git a/libsrc/occ/Partition_Loop2d.cxx b/libsrc/occ/Partition_Loop2d.cxx
+--- a/libsrc/occ/Partition_Loop2d.cxx
++++ b/libsrc/occ/Partition_Loop2d.cxx
+@@ -34,14 +34,14 @@
+ #include <TColStd_SequenceOfReal.hxx>
+ #include <TopExp.hxx>
+ #include <TopExp_Explorer.hxx>
+-#include <TopTools_DataMapIteratorOfDataMapOfShapeListOfShape.hxx>
+-#include <TopTools_DataMapIteratorOfDataMapOfShapeShape.hxx>
++#include <TopTools_DataMapOfShapeListOfShape.hxx>
++#include <TopTools_DataMapOfShapeShape.hxx>
+ #include <TopTools_DataMapOfShapeInteger.hxx>
+ #include <TopTools_DataMapOfShapeReal.hxx>    // V6.5
+ #include <TopTools_DataMapOfShapeShape.hxx>
+ #include <TopTools_IndexedMapOfShape.hxx>
+-#include <TopTools_ListIteratorOfListOfShape.hxx>
+-#include <TopTools_MapIteratorOfMapOfShape.hxx>
++#include <TopTools_ListOfShape.hxx>
++#include <TopTools_MapOfShape.hxx>
+ #include <TopTools_MapOfOrientedShape.hxx>
+ #include <TopTools_MapOfShape.hxx>
+ #include <TopTools_SequenceOfShape.hxx>
+diff -urN src/Netgen/libsrc/occ/Partition_Loop3d.cxx src_with_fixes/Netgen/libsrc/occ/Partition_Loop3d.cxx
+diff --git a/libsrc/occ/Partition_Loop3d.cxx b/libsrc/occ/Partition_Loop3d.cxx
+--- a/libsrc/occ/Partition_Loop3d.cxx
++++ b/libsrc/occ/Partition_Loop3d.cxx
+@@ -17,11 +17,11 @@
+ #include <TopExp.hxx>
+ #include <BRep_Builder.hxx>
+ #include <TopTools_MapOfShape.hxx>
+-#include <TopTools_ListIteratorOfListOfShape.hxx>
++#include <TopTools_ListOfShape.hxx>
+ #include <TopoDS_Shell.hxx>
+ #include <TopoDS_Iterator.hxx>
+ #include <TopoDS.hxx>
+-#include <TopTools_MapIteratorOfMapOfShape.hxx>
++#include <TopTools_MapOfShape.hxx>
+ #include <gp_Vec.hxx>
+ #include <gp_Pnt.hxx>
+ #include <Geom2d_Curve.hxx>
+diff -urN src/Netgen/libsrc/occ/Partition_Spliter.cxx src_with_fixes/Netgen/libsrc/occ/Partition_Spliter.cxx
+diff --git a/libsrc/occ/Partition_Spliter.cxx b/libsrc/occ/Partition_Spliter.cxx
+--- a/libsrc/occ/Partition_Spliter.cxx
++++ b/libsrc/occ/Partition_Spliter.cxx
+@@ -43,13 +43,13 @@
+ #include <TopExp.hxx>
+ #include <TopExp_Explorer.hxx>
+ 
+-#include <TopTools_DataMapIteratorOfDataMapOfShapeListOfShape.hxx>
+ #include <TopTools_DataMapOfShapeListOfShape.hxx>
++#include <TopTools_DataMapOfShapeListOfShape.hxx>
+ #include <TopTools_IndexedDataMapOfShapeListOfShape.hxx>
+ #include <TopTools_IndexedMapOfShape.hxx>
+-#include <TopTools_ListIteratorOfListOfShape.hxx>
+ #include <TopTools_ListOfShape.hxx>
+-#include <TopTools_MapIteratorOfMapOfShape.hxx>
++#include <TopTools_ListOfShape.hxx>
++#include <TopTools_MapOfShape.hxx>
+ #include <TopTools_SequenceOfShape.hxx>
+ 
+ #include <Geom2d_Curve.hxx>
+diff -urN src/Netgen/libsrc/occ/occgenmesh.cpp src_with_fixes/Netgen/libsrc/occ/occgenmesh.cpp
+diff --git a/libsrc/occ/occgenmesh.cpp b/libsrc/occ/occgenmesh.cpp
+--- a/libsrc/occ/occgenmesh.cpp
++++ b/libsrc/occ/occgenmesh.cpp
+@@ -3,6 +3,7 @@
+ #include <mystdlib.h>
+ #include <occgeom.hpp>
+ #include <meshing.hpp>
++#include <TopTools_IndexedDataMapOfShapeListOfShape.hxx>
+ 
+ 
+ namespace netgen
+diff -urN src/Netgen/libsrc/occ/occgeom.cpp src_with_fixes/Netgen/libsrc/occ/occgeom.cpp
+diff --git a/libsrc/occ/occgeom.cpp b/libsrc/occ/occgeom.cpp
+--- a/libsrc/occ/occgeom.cpp
++++ b/libsrc/occ/occgeom.cpp
+@@ -282,7 +282,7 @@
+       double surfacecont = 0;
+       
+       {
+-         Handle_ShapeBuild_ReShape rebuild = new ShapeBuild_ReShape;
++         Handle(ShapeBuild_ReShape) rebuild = new ShapeBuild_ReShape;
+          rebuild->Apply(shape);
+          for (exp1.Init (shape, TopAbs_EDGE); exp1.More(); exp1.Next())
+          {
+@@ -313,7 +313,7 @@
+          cout << endl << "- repairing faces" << endl;
+ 
+          Handle(ShapeFix_Face) sff;
+-         Handle_ShapeBuild_ReShape rebuild = new ShapeBuild_ReShape;
++         Handle(ShapeBuild_ReShape) rebuild = new ShapeBuild_ReShape;
+          rebuild->Apply(shape);
+ 
+ 
+@@ -370,7 +370,7 @@
+ 
+ 
+       {
+-         Handle_ShapeBuild_ReShape rebuild = new ShapeBuild_ReShape;
++         Handle(ShapeBuild_ReShape) rebuild = new ShapeBuild_ReShape;
+          rebuild->Apply(shape);
+          for (exp1.Init (shape, TopAbs_EDGE); exp1.More(); exp1.Next())
+          {
+@@ -387,7 +387,7 @@
+          cout << endl << "- fixing small edges" << endl;
+ 
+          Handle(ShapeFix_Wire) sfw;
+-         Handle_ShapeBuild_ReShape rebuild = new ShapeBuild_ReShape;
++         Handle(ShapeBuild_ReShape) rebuild = new ShapeBuild_ReShape;
+          rebuild->Apply(shape);
+ 
+ 
+@@ -454,7 +454,7 @@
+ 
+          {
+             BuildFMap();
+-            Handle_ShapeBuild_ReShape rebuild = new ShapeBuild_ReShape;
++            Handle(ShapeBuild_ReShape) rebuild = new ShapeBuild_ReShape;
+             rebuild->Apply(shape);
+ 
+             for (exp1.Init (shape, TopAbs_EDGE); exp1.More(); exp1.Next())
+@@ -482,7 +482,7 @@
+ 
+ 
+          {
+-            Handle_ShapeBuild_ReShape rebuild = new ShapeBuild_ReShape;
++            Handle(ShapeBuild_ReShape) rebuild = new ShapeBuild_ReShape;
+             rebuild->Apply(shape);
+             for (exp1.Init (shape, TopAbs_EDGE); exp1.More(); exp1.Next())
+             {
+@@ -608,7 +608,7 @@
+ 
+ 
+       {
+-         Handle_ShapeBuild_ReShape rebuild = new ShapeBuild_ReShape;
++         Handle(ShapeBuild_ReShape) rebuild = new ShapeBuild_ReShape;
+          rebuild->Apply(shape);
+          for (exp1.Init (shape, TopAbs_EDGE); exp1.More(); exp1.Next())
+          {
+@@ -653,7 +653,7 @@
+                   TopoDS_Solid solid = TopoDS::Solid(exp0.Current());
+                   TopoDS_Solid newsolid = solid;
+                   BRepLib::OrientClosedSolid (newsolid);
+-                  Handle_ShapeBuild_ReShape rebuild = new ShapeBuild_ReShape;
++                  Handle(ShapeBuild_ReShape) rebuild = new ShapeBuild_ReShape;
+                   //		  rebuild->Apply(shape);
+                   rebuild->Replace(solid, newsolid);
+                   TopoDS_Shape newshape = rebuild->Apply(shape, TopAbs_COMPSOLID);//, 1);
+@@ -1076,7 +1076,7 @@
+             TopoDS_Solid solid = TopoDS::Solid(exp0.Current());
+             TopoDS_Solid newsolid = solid;
+             BRepLib::OrientClosedSolid (newsolid);
+-            Handle_ShapeBuild_ReShape rebuild = new ShapeBuild_ReShape;
++            Handle(ShapeBuild_ReShape) rebuild = new ShapeBuild_ReShape;
+             rebuild->Replace(solid, newsolid);
+ 
+             TopoDS_Shape newshape = rebuild->Apply(shape, TopAbs_SHAPE, 1);
+@@ -1408,10 +1408,10 @@
+       static Timer timer_getnames("LoadOCC-get names");
+ 
+       // Initiate a dummy XCAF Application to handle the STEP XCAF Document
+-      static Handle_XCAFApp_Application dummy_app = XCAFApp_Application::GetApplication();
++      static Handle(XCAFApp_Application) dummy_app = XCAFApp_Application::GetApplication();
+ 
+       // Create an XCAF Document to contain the STEP file itself
+-      Handle_TDocStd_Document step_doc;
++      Handle(TDocStd_Document) step_doc;
+ 
+       // Check if a STEP File is already open under this handle, if so, close it to prevent
+       // Segmentation Faults when trying to create a new document
+@@ -1441,8 +1441,8 @@
+       timer_transfer.Stop();
+ 
+       // Read in the shape(s) and the colours present in the STEP File
+-      Handle_XCAFDoc_ShapeTool step_shape_contents = XCAFDoc_DocumentTool::ShapeTool(step_doc->Main());
+-      Handle_XCAFDoc_ColorTool step_colour_contents = XCAFDoc_DocumentTool::ColorTool(step_doc->Main());
++      Handle(XCAFDoc_ShapeTool) step_shape_contents = XCAFDoc_DocumentTool::ShapeTool(step_doc->Main());
++      Handle(XCAFDoc_ColorTool) step_colour_contents = XCAFDoc_DocumentTool::ColorTool(step_doc->Main());
+ 
+       TDF_LabelSequence step_shapes;
+       step_shape_contents->GetShapes(step_shapes);
+@@ -1567,10 +1567,10 @@
+       OCCGeometry *occgeo;
+       occgeo = new OCCGeometry;
+       // Initiate a dummy XCAF Application to handle the IGES XCAF Document
+-      static Handle_XCAFApp_Application dummy_app = XCAFApp_Application::GetApplication();
++      static Handle(XCAFApp_Application) dummy_app = XCAFApp_Application::GetApplication();
+ 
+       // Create an XCAF Document to contain the IGES file itself
+-      Handle_TDocStd_Document iges_doc;
++      Handle(TDocStd_Document) iges_doc;
+ 
+       // Check if a IGES File is already open under this handle, if so, close it to prevent
+       // Segmentation Faults when trying to create a new document
+@@ -1596,8 +1596,8 @@
+       reader.Transfer(iges_doc);
+ 
+       // Read in the shape(s) and the colours present in the IGES File
+-      Handle_XCAFDoc_ShapeTool iges_shape_contents = XCAFDoc_DocumentTool::ShapeTool(iges_doc->Main());
+-      Handle_XCAFDoc_ColorTool iges_colour_contents = XCAFDoc_DocumentTool::ColorTool(iges_doc->Main());
++      Handle(XCAFDoc_ShapeTool) iges_shape_contents = XCAFDoc_DocumentTool::ShapeTool(iges_doc->Main());
++      Handle(XCAFDoc_ColorTool) iges_colour_contents = XCAFDoc_DocumentTool::ColorTool(iges_doc->Main());
+ 
+       TDF_LabelSequence iges_shapes;
+       iges_shape_contents->GetShapes(iges_shapes);
+@@ -1667,7 +1667,7 @@
+       // Fixed a bug in the OpenCascade XDE Colour handling when 
+       // opening BREP Files, since BREP Files have no colour data.
+       // Hence, the face_colours Handle needs to be created as a NULL handle.
+-      occgeo->face_colours = Handle_XCAFDoc_ColorTool();
++      occgeo->face_colours = Handle(XCAFDoc_ColorTool)();
+       occgeo->face_colours.Nullify();
+       occgeo->changed = 1;
+       occgeo->BuildFMap();
+diff -urN src/Netgen/libsrc/occ/occgeom.hpp src_with_fixes/Netgen/libsrc/occ/occgeom.hpp
+diff --git a/libsrc/occ/occgeom.hpp b/libsrc/occ/occgeom.hpp
+--- a/libsrc/occ/occgeom.hpp
++++ b/libsrc/occ/occgeom.hpp
+@@ -37,7 +37,7 @@
+ #include "TopoDS.hxx"
+ #include "TopoDS_Solid.hxx"
+ #include "TopExp_Explorer.hxx"
+-#include "TopTools_ListIteratorOfListOfShape.hxx"
++#include "TopTools_ListOfShape.hxx"
+ #include "BRep_Tool.hxx"
+ #include "Geom_Curve.hxx"
+ #include "Geom2d_Curve.hxx"
+@@ -221,7 +221,7 @@
+     // OpenCascade XDE Support
+     // XCAF Handle to make the face colours available to the rest of
+     // the system
+-    Handle_XCAFDoc_ColorTool face_colours;
++    Handle(XCAFDoc_ColorTool) face_colours;
+      
+     mutable int changed;
+     mutable NgArray<int> facemeshstatus;
+diff -urN src/Netgen/libsrc/occ/occpkg.cpp src_with_fixes/Netgen/libsrc/occ/occpkg.cpp
+diff --git a/libsrc/occ/occpkg.cpp b/libsrc/occ/occpkg.cpp
+--- a/libsrc/occ/occpkg.cpp
++++ b/libsrc/occ/occpkg.cpp
+@@ -477,7 +477,7 @@
+ 
+ 		  //	      const_cast<TopoDS_Shape&> (occgeometry->fmap(nr)).Reverse();
+ 
+-		  Handle_ShapeBuild_ReShape rebuild = new ShapeBuild_ReShape;
++		  Handle(ShapeBuild_ReShape) rebuild = new ShapeBuild_ReShape;
+ 		  rebuild->Apply(occgeometry->shape);
+ 
+ 		  TopoDS_Shape sh;
+diff -urN src/SMESH/src/Controls/SMESH_Controls.cxx src_with_fixes/SMESH/src/Controls/SMESH_Controls.cxx
